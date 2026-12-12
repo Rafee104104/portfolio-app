@@ -65,6 +65,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           >
             {project.title}
           </h3>
+          {project.period && (
+            <p className="mt-2 text-sm text-muted-foreground">{project.period}</p>
+          )}
         </CardHeader>
         <CardContent className="flex flex-1 flex-col px-5 pt-4 pb-6 sm:px-6">
           <p className="leading-7 text-muted-foreground">{project.description}</p>

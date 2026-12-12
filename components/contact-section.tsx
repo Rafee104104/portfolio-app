@@ -76,9 +76,6 @@ export function ContactSection() {
                   <MapPin className="size-4 text-gold" strokeWidth={1.6} aria-hidden="true" />
                   {personal.location}
                 </div>
-                <p className="mt-4 text-xs leading-5 text-primary-foreground/55">
-                  {personal.referencesNote}
-                </p>
               </div>
             </div>
           </div>

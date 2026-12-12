@@ -45,12 +45,23 @@ export function ProfileSection() {
                       <article className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:gap-6">
                         <div>
                           <h4 className="font-display text-lg font-bold text-foreground">{item.degree}</h4>
-                          <p className="mt-1 leading-6 text-muted-foreground">{item.institution}</p>
+                          <p className="mt-1 leading-6 text-muted-foreground">
+                            {"institutionUrl" in item ? (
+                              <AnimatedLink href={item.institutionUrl} target="_blank">
+                                {item.institution}
+                              </AnimatedLink>
+                            ) : (
+                              item.institution
+                            )}
+                          </p>
                         </div>
                         <div className="sm:text-right">
                           <p className="font-mono text-[0.67rem] font-semibold tracking-[0.06em] text-brand uppercase">
                             {item.period}
                           </p>
+                          {"location" in item ? (
+                            <p className="mt-1 text-sm text-muted-foreground">{item.location}</p>
+                          ) : null}
                           <p className="mt-2 text-sm font-semibold text-foreground">{item.result}</p>
                         </div>
                       </article>
@@ -123,9 +134,13 @@ export function ProfileSection() {
                           <AnimatedLink
                             href={credential.href}
                             target="_blank"
-                            className="mt-3 font-mono text-[0.64rem] font-semibold text-foreground uppercase"
+                            className="mt-3 font-mono text-[0.64rem] font-semibold text-foreground"
                           >
-                            Verify credential
+                            {"linkLabel" in credential ? (
+                              credential.linkLabel
+                            ) : (
+                              <span className="uppercase">Verify credential</span>
+                            )}
                           </AnimatedLink>
                         ) : null}
                       </article>

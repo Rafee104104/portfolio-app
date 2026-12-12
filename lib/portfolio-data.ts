@@ -12,6 +12,7 @@ export type Project = {
   readonly slug: string;
   readonly title: string;
   readonly category: string;
+  readonly period?: string;
   readonly description: string;
   readonly technologies: readonly string[];
   readonly links: readonly ProjectLink[];
@@ -27,16 +28,18 @@ export type CapabilityGroup = {
 export type ExperienceEntry = {
   readonly role: string;
   readonly company: string;
+  readonly contactName: string;
   readonly period: string;
   readonly location: string;
   readonly summary: string;
-  readonly highlights: readonly string[];
 };
 
 export type EducationEntry = {
   readonly degree: string;
   readonly institution: string;
+  readonly institutionUrl?: `https://${string}`;
   readonly period: string;
+  readonly location?: string;
   readonly result: string;
 };
 
@@ -49,6 +52,7 @@ export type Credential = {
   readonly kind: CredentialKind;
   readonly description: string;
   readonly href?: `https://${string}`;
+  readonly linkLabel?: string;
 };
 
 export type ResearchEntry = {
@@ -62,9 +66,9 @@ export const personal = {
   initials: "TMR",
   title: "Full-Stack Software Engineer",
   location: "Dhaka, Bangladesh",
-  currentPosition: "Full-Stack Developer & Software Support at Beta Solution",
+  currentPosition: "IT and Business Consultant and Software Developer at Mercy General Hospital",
   summary:
-    "Early-career full-stack software engineer with hands-on experience building and supporting web, desktop, and database-driven applications. Comfortable working across Next.js, React, TypeScript, .NET Core, C#, PHP, Laravel, and Oracle PL/SQL. Project experience includes integrating fingerprint devices with Oracle, developing hospital and business websites, and deploying applications through Vercel and Netlify. Brings practical problem-solving, clear communication, and a steady learning mindset to junior software engineering roles.",
+    "Dedicated novice in computer science and engineering, possessing a moderate proficiency in programming and development tools, along with a basic understanding of data science and machine learning. Competent in a variety of abilities ranging from fundamental to intermediate. Eager to learn and adapt new skills, with a recognized moderate level of critical thinking, logical reasoning and problem-solving skillset.",
   portraitPath: "/Tasnim-Munawar-Rafee.jpg",
   email: "tasnimmunawarrafee@gmail.com",
   emailHref: "mailto:tasnimmunawarrafee@gmail.com",
@@ -74,7 +78,6 @@ export const personal = {
   linkedinUrl: "https://www.linkedin.com/in/tasnim-munawar-rafee/",
   youtubeUrl: "https://www.youtube.com/@TasnimMunawarRafee",
   siteUrl: "https://www.rafeeportfolio.com",
-  referencesNote: "Professional references are available on request.",
 } as const;
 
 export const navigation = [
@@ -82,8 +85,52 @@ export const navigation = [
   { label: "Expertise", href: "#expertise" },
   { label: "Experience", href: "#experience" },
   { label: "Profile", href: "#profile" },
+  { label: "References", href: "#references" },
   { label: "Contact", href: "#contact" },
 ] as const satisfies readonly NavigationItem[];
+
+export const references = [
+  {
+    name: "Md Asadullah",
+    role: "Managing Director",
+    organization: "Beta Solution",
+    email: "asadullah.db@gmail.com",
+    phone: "01839959080",
+    phoneHref: "tel:+8801839959080",
+  },
+  {
+    name: "Shamsul Alam",
+    role: "Chief Executive Officer",
+    organization: "DeshIT_BD",
+    email: "info@deshit-bd.com",
+    phone: "+8801537570379",
+    phoneHref: "tel:+8801537570379",
+  },
+  {
+    name: "Dr. Enamul Haque",
+    role: "Managing Director",
+    organization: "Mercy General Hospital D.Lab & Consultation Centre",
+    email: "eh4700834@gmail.com",
+    phone: "+8801331283123",
+    phoneHref: "tel:+8801331283123",
+  },
+  {
+    name: "Hannan Satopay",
+    role: "Chief Executive Officer",
+    organization: "Meta Craftlab",
+    email: "hannan@craftlab.ai",
+    phone: "+919969297408",
+    phoneHref: "tel:+919969297408",
+  },
+  {
+    name: "Dr. Kazi A. Kalpoma",
+    role: "Professor",
+    organization: "Ahsanullah University of Science and Technology",
+    email: "kalpoma@aust.edu",
+    phone: "+8801819127854",
+    phoneHref: "tel:+8801819127854",
+  },
+] as const;
 
 export const projects = [
   {
@@ -158,6 +205,18 @@ export const projects = [
       { label: "Live site", href: "https://portfolio-app-lac-seven.vercel.app/" },
     ],
   },
+  {
+    slug: "kurcy-tua-portfolio",
+    title: "KurcyTuaPortfolio",
+    category: "Client portfolio",
+    period: "November 2026 – November 2026",
+    description: "Built a portfolio website for a local client using the Next.js App Router.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    links: [
+      { label: "Repository", href: "https://github.com/Rafee104104/KurcyTua_Portfolio" },
+      { label: "Live site", href: "https://kurcytuaportfolio-rouge.vercel.app" },
+    ],
+  },
 ] as const satisfies readonly Project[];
 
 export const capabilityGroups = [
@@ -182,7 +241,7 @@ export const capabilityGroups = [
     id: "backend",
     title: "Backend",
     description: "Server-side and business application development across .NET, PHP, and JavaScript runtimes.",
-    items: ["C#", ".NET Core", "ASP.NET Core MVC", "PHP", "Laravel", "Node.js", "Java"],
+    items: ["C#", ".NET Core", "ASP.NET Core", "PHP", "Laravel", "Node.js", "Java", "Django"],
   },
   {
     id: "data-integration",
@@ -210,52 +269,49 @@ export const capabilityGroups = [
 
 export const experience = [
   {
-    role: "Full-Stack Developer & Software Support",
-    company: "Beta Solution",
-    period: "May 2026 — Present",
-    location: "Dhaka, Bangladesh",
-    summary: "Builds and supports enterprise software and web systems spanning .NET, Oracle, and Next.js.",
-    highlights: [
-      "Build and support enterprise software with .NET Core, C#, Oracle Forms 6i, Oracle APEX, and Oracle PL/SQL.",
-      "Develop integrated, database-driven modules and workflows that move device data into company databases.",
-      "Build company websites with Next.js, React, TypeScript, Tailwind CSS, and Node.js.",
-    ],
+    role: "IT and Business Consultant and Software Developer",
+    company: "Mercy General Hospital D.Lab & Consultation Centre",
+    contactName: "Dr. Enamul Haque",
+    period: "August 2026 – Present",
+    location: "Shyampur, Jurain, Dhaka 1204",
+    summary:
+      "Consultation to the staff of Hospital 3rd party and developed software application and hardware support. Communication with patient, doctors and staff for proper business management proper counselling. Creating Company Website using Next.js, Typescript, Tailwind CSS etc and deploying and managing it. Managing Facebook page of the hospital. Creating and managing hospital google map location. AI generated content creation. Make a fingerprint device data transporter app and developed a software that can export the data on our third party software.",
+  },
+  {
+    role: "Full Stack Develper and Software Support",
+    company: "Beta Soluition",
+    contactName: "Md Asadullah",
+    period: "May 2026 – August 2026",
+    location: "8/1 Hazi Badshah Mia Rd, Matuail, Demra, Dhaka 1362, Bangladesh.",
+    summary:
+      "Full Stack Developer and Support Engineer with hands-on experience building and supporting enterprise software solutions. Skilled in .NET Core, Oracle PL/SQL, and C#, with a strong background in developing integrated modules, database-driven applications created by Oracle PL/SQL, Oracle Forms 6i existing in company softwares. Extracting data from machines and importing it to company database using .Net Core and C#. Developing Company Website using Next.js, Typescript, Tailwind CSS, Node.js, React.js etc.",
   },
   {
     role: "Backend Software Engineer Intern",
-    company: "DeshIT-BD",
-    period: "January 2026 — April 2026",
-    location: "Dhaka, Bangladesh",
-    summary: "Completed a backend development internship focused on PHP and Laravel delivery practices.",
-    highlights: [
-      "Delivered PHP and Laravel tasks with attention to clean, maintainable code and agreed timelines.",
-      "Collaborated with developers, managers, and QA through regular progress and blocker communication.",
-      "Followed team coding standards while contributing to performance, security, and overall software quality.",
-    ],
+    company: "DeshIT_BD",
+    contactName: "Shamsul Alam",
+    period: "January 2026 – April 2026",
+    location: "House D, 36 Zakir Hossain Road, Dhaka 1205",
+    summary:
+      "Laravel Web Development Intern role, responsibilities are deliver PHP Laravel tasks on time with clean, efficient, and scalable code following best practices. Communicate regularly with the team, attend meetings punctually, and share progress or blockers. Collaborate with developers, managers, and QA, follow coding standards, and proactively improve performance, security, and overall system quality.",
   },
   {
-    role: "IT Support Executive",
+    role: "IT Support Engineer and Web Developer",
     company: "Mercy General Hospital D.Lab & Consultation Centre",
-    period: "August 2024 — December 2025",
-    location: "Dhaka, Bangladesh",
-    summary: "Supported the hospital's daily software, hardware, website, and digital-presence needs.",
-    highlights: [
-      "Supported third-party software applications and hardware used by hospital staff.",
-      "Communicated with patients and staff to resolve day-to-day software support needs.",
-      "Built the hospital website with Next.js, TypeScript, and Tailwind CSS, and maintained its Facebook page and Google Maps listing.",
-    ],
+    contactName: "Dr. Enamul Haque",
+    period: "01/08/2024 – December 2025",
+    location: "Shyampur, Jurain, Dhaka 1204",
+    summary:
+      "Worked as a IT Support Engineer and Web Developer on the hospital 3rd party and self developed software application and hardware support. Communication with patient and others for proper management of the software support. Creating Company Website using Next.js, Typescript, Tailwind CSS etc and managing and deploying it. Managing Facebook page of the hospital. Creating and managing hospital google map location. AI generated content creation.",
   },
   {
-    role: "Full-Stack Developer Intern",
+    role: "Intern Full-Stack Developer",
     company: "Meta Craftlab",
-    period: "June 2024 — July 2024",
-    location: "Mumbai, India (Remote)",
-    summary: "Worked across Svelte applications, API testing, and database-backed product development.",
-    highlights: [
-      "Developed responsive web applications with Svelte and SvelteKit.",
-      "Used Postman for API testing and integration workflows.",
-      "Worked with SQLite and Prisma ORM to maintain data accuracy and consistency.",
-    ],
+    contactName: "Hannan Satopay",
+    period: "01/06/2024 – 12/07/2024",
+    location: "Mumbai, India",
+    summary:
+      "Developed web applications using Svelte.js and Svelte Kit, optimized speed and efficiency. Leveraged Postman for thorough API testing and integration for seamless data interchange. I ensured data accuracy and consistency in database management tasks with SQL Lite using Prisma.",
   },
 ] as const satisfies readonly ExperienceEntry[];
 
@@ -272,6 +328,14 @@ export const education = [
     period: "2017–2019",
     result: "GPA 4.42 / 5.00",
   },
+  {
+    degree: "Dakhil (Equivalent S.S.C.) in Science",
+    institution: "Tamirul Millat Kamil Madrasah",
+    institutionUrl: "https://tamirulmillat.com/",
+    period: "2015 – 2017",
+    location: "Dhaka, Bangladesh",
+    result: "GPA: 5.00 (Out of 5.00)",
+  },
 ] as const satisfies readonly EducationEntry[];
 
 export const credentials = [
@@ -281,6 +345,8 @@ export const credentials = [
     year: "2026",
     kind: "Internship",
     description: "Three-month backend development internship focused on PHP and Laravel.",
+    href: "https://drive.google.com/file/d/1s21X1nMUumJQyMUqQUxWTiKswIORXMrF/view?usp=sharing",
+    linkLabel: "Verify credential",
   },
   {
     title: "Summer Internship Program",

@@ -3,6 +3,7 @@ import { ExperienceSection } from "@/components/experience-section";
 import { ExpertiseSection } from "@/components/expertise-section";
 import { HeroSection } from "@/components/hero-section";
 import { ProfileSection } from "@/components/profile-section";
+import { ReferencesSection } from "@/components/references-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WorkSection } from "@/components/work-section";
@@ -20,6 +21,7 @@ export function PortfolioPage() {
         <ExpertiseSection />
         <ExperienceSection />
         <ProfileSection />
+        <ReferencesSection />
         <ContactSection />
       </main>
       <SiteFooter />

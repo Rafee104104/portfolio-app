@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 const layers = [
   { label: "Interface", detail: "Next.js / React", icon: PanelsTopLeft },
   { label: "Application", detail: ".NET / C#", icon: AppWindow },
-  { label: "Data", detail: "Oracle / SQL", icon: Database },
+  { label: "Data", detail: "Oracle PL/SQL", icon: Database },
 ] as const;
 
 export function SystemMap() {

@@ -1,5 +1,3 @@
-import { Check } from "lucide-react";
-
 import { MotionReveal } from "@/components/motion-reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { experience } from "@/lib/portfolio-data";
@@ -37,18 +35,9 @@ export function ExperienceSection() {
                       {entry.role}
                     </h3>
                     <p className="mt-2 text-base font-semibold text-brand">{entry.company}</p>
-                    <p className="mt-4 leading-7 text-muted-foreground">{entry.summary}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{entry.contactName}</p>
                   </div>
-                  <ul className="grid content-start gap-3">
-                    {entry.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-3 leading-7 text-muted-foreground">
-                        <span className="mt-1.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-brand/35 text-brand">
-                          <Check className="size-3" strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <p className="leading-7 text-muted-foreground">{entry.summary}</p>
                 </article>
               </MotionReveal>
             </li>
